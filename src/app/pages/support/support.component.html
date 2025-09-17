@@ -1,0 +1,34 @@
+<!-- src/app/pages/support/support.component.html -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <h1 class="logo">Super Mega Slug</h1>
+
+    <nav class="support-menu">
+      <button
+        class="menu__link"
+        routerLink="/support/faq"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        FAQ
+      </button>
+      <button
+        class="menu__link"
+        routerLink="/support/contact"
+        routerLinkActive="active">
+        Contact
+      </button>
+      <button
+        class="menu__link"
+        routerLink="/support/reportbug"
+        routerLinkActive="active">
+        Report Bug
+      </button>
+    </nav>
+
+    <button class="btn--start" routerLink="/">Start the Game</button>
+  </div>
+</header>
+
+<main class="support-content">
+  <router-outlet></router-outlet>
+</main>

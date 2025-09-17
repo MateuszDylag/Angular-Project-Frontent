@@ -1,0 +1,80 @@
+<div class="login-page">
+
+  <!-- centralny wrapper -->
+  <div class="login-wrap">
+
+    <!-- logo -->
+    <div class="logo-panel">
+      <img class="logo" src="assets/supermegaslug.png" alt="Super Mega Slug">
+    </div>
+
+    <!-- toggle -->
+    <div class="mode-toggle">
+      <button
+        class="btn-toggle"
+        [class.active]="mode==='login'"
+        (click)="switch('login')">
+        Log In
+      </button>
+      <button
+        class="btn-toggle"
+        [class.active]="mode==='register'"
+        (click)="switch('register')">
+        Register
+      </button>
+    </div>
+
+    <!-- Log In Form -->
+    <form
+      *ngIf="mode==='login'"
+      [formGroup]="loginForm"
+      (ngSubmit)="onSubmit()"
+      class="form-panel">
+
+      <!-- dodane pole Username zamiast Email -->
+      <label>
+        Username
+        <input formControlName="username" placeholder="AdminService">
+      </label>
+
+      <label>
+        Password
+        <input type="password" formControlName="password" placeholder="••••••••">
+      </label>
+
+      <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+      <button type="submit" class="btn-submit" [disabled]="!loginForm.valid">
+        Sign In
+      </button>
+    </form>
+
+    <!-- Register Form -->
+    <form
+      *ngIf="mode==='register'"
+      [formGroup]="registerForm"
+      (ngSubmit)="onSubmit()"
+      class="form-panel">
+      <label>
+        Username
+        <input formControlName="username" placeholder="Your nickname">
+      </label>
+      <label>
+        Email
+        <input type="email" formControlName="email" placeholder="you@example.com">
+      </label>
+      <label>
+        Password
+        <input type="password" formControlName="password" placeholder="••••••••">
+      </label>
+      <label>
+        Confirm Password
+        <input type="password" formControlName="confirmPassword" placeholder="••••••••">
+      </label>
+      <button type="submit" class="btn-submit" [disabled]="!registerForm.valid">
+        Register
+      </button>
+    </form>
+
+  </div>
+</div>

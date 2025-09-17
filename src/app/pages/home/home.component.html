@@ -1,0 +1,65 @@
+<!-- HOME COMPONENT HEADER -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <h1 class="logo">Super Mega Slug</h1>
+    
+    <!-- Prawdziwy button z routerLink -->
+    <button 
+      class="btn--start" 
+      routerLink="/" 
+      routerLinkActive="active" 
+      [routerLinkActiveOptions]="{ exact: true }">
+      Start the Game
+    </button>
+  </div>
+</header>
+
+<main class="home">
+  <!-- O nas -->
+  <section class="home__intro">
+    <h2>O nas</h2>
+    <p>
+      Jesteśmy zespołem pasjonatów retro‐strzelanek, łączącym klasyczne mechaniki z nowoczesnym webowym sznytem.<br>
+      Naszym celem jest szybka, przyjemna rozgrywka i rywalizacja na światowym poziomie.
+    </p>
+  </section>
+
+  <!-- Projekty -->
+  <section class="home__projects">
+    <h2>Nasze Projekty</h2>
+    <div class="projects__grid">
+      <div class="project-card">
+        <h3>Super Mega Slug</h3>
+        <p>Główna minigra – szybkie strzelanki, wyzwania, tabele wyników.</p>
+      </div>
+      <div class="project-card">
+        <h3>Custom Levels</h3>
+        <p>Twórz własne mapy i dziel się nimi ze społecznością.</p>
+      </div>
+      <div class="project-card">
+        <h3>Co-op Mode</h3>
+        <p>Współpracuj z przyjaciółmi w kooperacyjnych misjach.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section class="home__roadmap">
+    <h2>Roadmap</h2>
+    <div class="milestone">
+      <time>Q1 2025</time>
+      <h4>Premiera wersji alfa</h4>
+      <p>Udostępnienie pierwszych poziomów testowym graczom.</p>
+    </div>
+    <div class="milestone">
+      <time>Q2 2025</time>
+      <h4>Beta i tryb kooperacji</h4>
+      <p>Rozbudowa o nowe mapy i wspólną rozgrywkę.</p>
+    </div>
+    <div class="milestone">
+      <time>Q3 2025</time>
+      <h4>Oficjalne uruchomienie</h4>
+      <p>Pełna wersja z rankingami i dodatkowymi eventami.</p>
+    </div>
+  </section>
+</main>

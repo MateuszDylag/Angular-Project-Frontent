@@ -1,0 +1,112 @@
+<!-- src/app/pages/landing-page/landing-page.component.html -->
+<div class="landing">
+
+  <!-- ── TŁO ANIMOWANE (cały ekran, cykl 1→6) ─────────────────────────────────────────── -->
+  <div class="bg-animations">
+    <img src="assets/Super_mega_slug1.gif" alt="" />
+    <img src="assets/Super_mega_slug2.gif" alt="" />
+    <img src="assets/Super_mega_slug3.gif" alt="" />
+    <img src="assets/Super_mega_slug4.gif" alt="" />
+    <img src="assets/Super_mega_slug5.gif" alt="" />
+    <img src="assets/Super_mega_slug6.gif" alt="" />
+  </div>
+
+  <!-- ── MUZYKA TŁA (autoplay + kolejność 1→2→3) ─────────────────────────────────── -->
+  <audio #bgAudio autoplay (ended)="playNextTrack(bgAudio)">
+    <source src="assets/Super_mega_slug1.mp3" type="audio/mpeg" />
+  </audio>
+
+<!-- ── TOP BAR ─────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <nav class="menu">
+      <button
+        class="menu__link"
+        routerLink="/home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </button>
+      <button
+        class="menu__link"
+        routerLink="/about/news"
+        routerLinkActive="active">
+        About Game
+      </button>
+      <button
+        class="menu__link"
+        routerLink="/support/faq"
+        routerLinkActive="active">
+        Support
+      </button>
+    </nav>
+    <button class="btn btn--login" routerLink="/login">
+      Login
+    </button>
+  </div>
+</header>
+
+  <!-- ── GŁÓWNY GRID (LEFT GIFS / CONTENT / RIGHT GIFS) ───────────────── -->
+  <div class="main-grid">
+
+    <!-- LEWA KOLUMNA GIFÓW -->
+    <div class="gif-column">
+      <div class="gif-panel"><img src="assets/Super_mega_slug1.gif" alt="Animacja 1" /></div>
+      <div class="gif-panel"><img src="assets/Super_mega_slug3.gif" alt="Animacja 3" /></div>
+      <div class="gif-panel"><img src="assets/Super_mega_slug5.gif" alt="Animacja 5" /></div>
+    </div>
+
+    <!-- ŚRODEK -->
+    <main class="wrap">
+
+      <!-- LOGO -->
+      <div class="logo-panel">
+        <img class="logo" src="assets/supermegaslug.png" alt="Super Mega Slug" />
+      </div>
+
+      <!-- PLAY BUTTON -->
+      <button class="btn btn--play" routerLink="/login">
+        PLAY NOW!
+      </button>
+
+      <!-- SIDEBAR + CONTENT -->
+      <section class="grid">
+        <aside class="sidebar">
+          <h3>Leaderboard</h3>
+          <ul>
+            <li>Upcoming Games</li>
+            <li>Friends</li>
+          </ul>
+          <h3 class="mt">Example Games</h3>
+          <div class="thumbs">
+            <div class="thumb"></div>
+            <div class="thumb"></div>
+            <div class="thumb"></div>
+          </div>
+        </aside>
+        <article class="content">
+          <h2>Welcome to Super Mega Slug!</h2>
+          <p class="intro">
+            Super Mega Slug is a rapid-fire minigame hub that mixes classic
+            online games into fresh challenges, leaderboards and much more!
+          </p>
+          <div class="cards">
+            <div *ngFor="let g of games" class="card">
+              <div class="card__img"></div>
+              <h4>{{ g.name }}</h4>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- PRAWA KOLUMNA GIFÓW -->
+    <div class="gif-column">
+      <div class="gif-panel"><img src="assets/Super_mega_slug2.gif" alt="Animacja 2" /></div>
+      <div class="gif-panel"><img src="assets/Super_mega_slug4.gif" alt="Animacja 4" /></div>
+      <div class="gif-panel"><img src="assets/Super_mega_slug6.gif" alt="Animacja 6" /></div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,401 @@
+/* ── PALETTE ─────────────────────────────────────────────────── */
+$very-dark-purple: #0a0020;
+$gradient-start: #10002c; 
+$dark-purple:   #14003e;
+$lighter-dark-purple: #220066;
+$mid-purple:    #30007c;
+$light-purple:  #4b03a8;
+$gold:          #ff9a00;
+$gold-light:    #ffc258;
+$white:         #ffffff;
+$text-light:    rgba(255,255,255,.9);
+
+/* ── RESET + BODY ───────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  height: 100%;
+  font-family: 'Montserrat', sans-serif;
+}
+body {
+  background: $dark-purple;
+  color: $white;
+}
+
+/* ── LANDING WRAPPER + MASKI ────────────────────────────────── */
+.play {
+  position: relative;          // anchoring dla bg-animations
+  min-height: 100%;            // rośnie z treścią
+  background: linear-gradient(
+    135deg,
+    $dark-purple 0%,
+    $mid-purple 40%,
+    $light-purple 80%
+  );
+
+  /* WARSTWY MASKI */
+  .mask {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    &--gradient {
+      /* gradient jest już na .landing, więc tu tylko z-index */
+      z-index: 0;
+    }
+
+    &--bg-gif {
+      background: url('/assets/Super_mega_slug_bg.gif') center/cover no-repeat;
+      opacity: .75;
+      mix-blend-mode: screen;
+      filter: blur(2px);
+      z-index: 1;
+    }
+  }
+}
+
+/* ── TOP BAR ───────────────────────────────────────────────── */
+.topbar {
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid darken($mid-purple, 10%);
+  position: relative;
+  z-index: 4;
+
+  .topbar__inner {
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0.8rem 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    position: relative;
+
+    .menu__link {
+      background: linear-gradient(180deg, $gold 0%, $gold-light 100%);
+      padding: 0.4rem 1.6rem;
+      border: none;
+      border-radius: 6px;
+      color: $dark-purple;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 215, 0, 0.6);
+      transition: transform 0.2s, box-shadow 0.3s ease-in-out;
+      cursor: pointer;
+      animation: glow 1.5s infinite alternate;
+
+      &.active,
+      &:hover {
+        transform: translateY(-2px);
+      }
+
+      &:first-child {
+        margin-right: auto; // Home na lewo
+      }
+
+      &:nth-child(2) {
+        margin-left: 2rem;
+        margin-right: 2rem; // About Game – środek
+      }
+
+      &:nth-child(3) {
+        margin-left: 2rem;
+        margin-right: auto; // Support – środek
+      }
+    }
+  }
+
+  .btn--user {
+    background: linear-gradient(180deg, $gold 0%, $gold-light 100%);
+    padding: 0.4rem 1.6rem;
+    border: none;
+    border-radius: 6px;
+    color: $dark-purple;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 215, 0, 0.6);
+    transition: transform 0.2s, box-shadow 0.3s ease-in-out;
+    animation: glow 1.5s infinite alternate;
+    margin-left: auto; // Login na prawo
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5),
+                0 0 10px rgba(255, 215, 0, 0.4),
+                0 0 20px rgba(255, 215, 0, 0.2);
+  }
+  100% {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(255, 215, 0, 0.8),
+                0 0 30px rgba(255, 215, 0, 0.6);
+  }
+}
+
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 768px 1fr;
+  justify-content: center;
+  align-items: start;
+  padding: 2rem 0;
+  gap: 2rem;
+
+  /* ← TU RAMKA dokładnie jak Twój TOPBAR: */
+  border-left: 15px solid $dark-purple;   /* kolor lewego krańca */
+  border-right: 15px solid $mid-purple; /* kolor prawego krańca */
+
+  /* dolna krawędź z gradientem od lewego do prawego krańca */
+  border-bottom: 15px solid transparent;
+  border-image: linear-gradient(
+    to right,
+    $gradient-start   75%,
+    $dark-purple  45%,
+    $lighter-dark-purple 35%
+  ) 1;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 768px;
+  }
+  @media (max-width: 780px) {
+    grid-template-columns: 1fr;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+}
+
+
+
+
+/* ── ŚRODKOWA KOLUMNA (WRAP) ───────────────────────────────── */
+/* ── ŚRODKOWA KOLUMNA (WRAP) z ramką ─────────────────────────── */
+.wrap {
+  position: relative;   // dla .hero-gif
+  z-index: 2;
+  max-width: 768px;
+  margin: 0 auto;
+  background: rgba(0,0,0,.4);
+  padding: 2rem 1rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* ← DODAJEMY TU GRUBSZĄ RAMKĘ: */
+  border-left: 12px solid $very-dark-purple;
+  border-right: 12px solid $dark-purple;
+  border-bottom: 12px solid $gradient-start;
+  border-top: 12px solid $gradient-start;
+
+  @media (max-width: 780px) {
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+}
+
+/* ── LOGO PANEL ─────────────────────────────────────────────── */
+.logo-panel {
+  max-width: 400px;
+  margin: 0 auto 2rem;
+  background: rgba(0,0,0,.5);
+  border: 3px solid $light-purple;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,.7);
+
+  .logo {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,.7));
+  }
+}
+
+/* ── PRZYCISK „PLAY” ────────────────────────────────────────── */
+.btn--play {
+  display: block;
+  margin: 0 auto 2.5rem;
+  background: linear-gradient(180deg, $gold 0%, $gold-light 100%);
+  color: $dark-purple;
+  padding: 1rem 3rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.5);
+  transition: transform .2s, box-shadow .2s;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.6);
+  }
+}
+
+/* ── GIF COLUMN ────────────────────────────────────────────── */
+.gif-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+
+  .gif-panel {
+    position: relative;
+    background: rgba(0, 0, 0, .4);
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.6);
+    /* identyczna ramka jak w .wrap: */
+    border-left: 12px solid $very-dark-purple;
+    border-right: 12px solid $dark-purple;
+    border-top: 12px solid $gradient-start;
+    border-bottom: 12px solid $gradient-start;
+
+    img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 8px;
+      filter: brightness(1.1);
+    }
+  }
+
+  @media (max-width: 780px) {
+    display: none;
+  }
+}
+
+/* ── RESPONSYWNE ───────────────────────────────────────────── */
+@media (max-width: 780px) {
+  .anim-panel {
+    &--top, &--bottom { height: 30vh; }
+  }
+  .topbar__inner,
+  .wrap { padding: 0 1rem; }
+}
+
+/* ── SIDEBAR + CONTENT (bez zmian) ─────────────────────────── */
+.grid {
+  max-width: 992px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+
+  @media (max-width: 780px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  background: rgba(0,0,0,.3);
+  border-radius: 12px;
+  padding: 1.2rem;
+  h3 { margin-bottom: .6rem; color: $white; }
+  ul { list-style: none;
+    li { padding: .4rem 0; color: $text-light; }
+  }
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: .6rem;
+    margin-top: 1rem;
+    .thumb {
+      background: #333;
+      border-radius: 8px;
+      padding-bottom: 70%;
+    }
+  }
+}
+
+.content {
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: .6rem;
+    color: $white;
+  }
+  .intro {
+    max-width: 480px;
+    margin-bottom: 1.8rem;
+    line-height: 1.5;
+    color: $text-light;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px,1fr));
+    gap: 1rem;
+    .card {
+      background: rgba(255,255,255,.1);
+      border-radius: 10px;
+      padding: 1rem .6rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,.5);
+      transition: transform .2s, background .2s;
+      &:hover {
+        transform: translateY(-4px);
+        background: rgba(255,255,255,.15);
+      }
+      .card__img {
+        background: #444;
+        border-radius: 8px;
+        padding-bottom: 100%;
+        margin-bottom: .6rem;
+      }
+      h4 { color: $white; font-weight: 600; }
+    }
+  }
+}
+
+/* ── ANIMOWANE TŁO ───────────────────────────────────────── */
+.bg-animations {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .45;
+
+  img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    // Każdy GIF pojawia się po kolei, 6 GIF-ów po 6s każdy -> razem 36s
+    animation: bgCycle 36s infinite;
+    opacity: 0;
+  }
+
+  // Opóźniamy start animacji dla kolejnych obrazków
+  @for $i from 1 through 6 {
+    img:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 6}s;
+    }
+  }
+}
+
+// animacja: co 36s przejście pełne, każdemu GIF-owi:
+@keyframes bgCycle {
+  0%   { opacity: 0; }
+  5%   { opacity: 1; }
+  25%  { opacity: 1; }
+  30%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+// Podnieś całą resztę nad tłem:
+.play > header,
+.play .main-grid {
+  position: relative;
+  z-index: 2;
+}

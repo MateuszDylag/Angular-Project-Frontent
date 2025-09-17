@@ -1,0 +1,29 @@
+<!-- src/app/pages/about/about.component.html -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <h1 class="logo">Super Mega Slug</h1>
+
+    <nav class="about-menu">
+      <button
+        class="menu__link"
+        routerLink="/about/minigames"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Minigames
+      </button>
+      <button class="menu__link" routerLink="/about/news" routerLinkActive="active">News</button>
+      <button class="menu__link" routerLink="/about/updates" routerLinkActive="active">Updates</button>
+      <button class="menu__link" routerLink="/about/seasons" routerLinkActive="active">Seasons</button>
+      <button class="menu__link" routerLink="/about/seasonal" routerLinkActive="active">Seasonal</button>
+      <button class="menu__link" routerLink="/about/rankings" routerLinkActive="active">Rankings</button>
+      <button class="menu__link" routerLink="/about/offtopic" routerLinkActive="active">Offtopic</button>
+    </nav>
+
+    <!-- NOWY przycisk po prawej -->
+    <button class="btn--start" routerLink="/">Start the Game</button>
+  </div>
+</header>
+
+<main class="about-content">
+  <router-outlet></router-outlet>
+</main>

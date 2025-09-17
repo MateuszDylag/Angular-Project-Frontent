@@ -1,0 +1,137 @@
+/* ── PALETTE ───────────────────────────────── */
+$bg-light: #f8f4ff;
+$glass-bg: rgba(255,255,255,0.7);
+$accent-start: #ff9a9e;
+$accent-middle: #fad0c4;
+$accent-end: #fcb69f;
+$text-dark: #333;
+
+/* ── GLOBAL ───────────────────────────────── */
+body {
+  margin: 0;
+  font-family: 'Noto Sans', sans-serif;
+  background: $bg-light;
+  color: $text-dark;
+  line-height: 1.6;
+}
+h1, h2, h3, h4 {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  color: $text-dark;
+}
+section { text-align: center; }
+
+/* ── TOP BAR ───────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  background: $glass-bg;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+
+  .topbar__inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo { font-size: 1.5rem; }
+
+  .btn--start {
+    margin-left: auto;
+    display: inline-block;
+    text-decoration: none;
+    background: linear-gradient(
+      135deg, $accent-start 0%, $accent-middle 50%, $accent-end 100%
+    );
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    color: $text-dark;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.3s ease;
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+  }
+}
+
+/* ── MAIN LAYOUT ───────────────────────────────── */
+.home {
+  max-width: 1024px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+
+  &__intro {
+    margin-bottom: 4rem;
+    h2 { font-size: 2rem; margin-bottom: 1rem; }
+    p {
+      max-width: 600px; margin: 0 auto;
+      font-size: 1.05rem; color: darken($text-dark, 10%);
+      line-height: 1.6;
+    }
+  }
+
+  &__projects {
+    margin-bottom: 4rem;
+    h2 { font-size: 1.8rem; margin-bottom: 2rem; }
+    .projects__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: $glass-bg;
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 1.8rem;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+      h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+      p  { color: darken($text-dark, 15%); font-size: 0.95rem; line-height: 1.5; }
+    }
+  }
+
+  &__roadmap {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 4rem;
+    h2 { font-size: 1.8rem; margin-bottom: 2rem; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.6rem; top: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(to bottom, $accent-start, $accent-end);
+      border-radius: 2px;
+    }
+
+    .milestone {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 1rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: -0.2rem; top: 0.4rem;
+        width: 12px; height: 12px;
+        background: $accent-middle;
+        border-radius: 50%;
+        box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      }
+
+      time {
+        display: block;
+        font-size: 0.9rem;
+        color: darken($text-dark, 30%);
+        margin-bottom: 0.3rem;
+      }
+      h4 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+      p  { color: darken($text-dark, 20%); font-size: 0.95rem; line-height: 1.5; }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+<div class="play">
+
+  <!-- animowane tło GIF-ów -->
+  <div class="bg-animations">
+    <img src="assets/Super_mega_slug1.gif" alt="" />
+    <img src="assets/Super_mega_slug2.gif" alt="" />
+    <img src="assets/Super_mega_slug3.gif" alt="" />
+    <img src="assets/Super_mega_slug4.gif" alt="" />
+    <img src="assets/Super_mega_slug5.gif" alt="" />
+    <img src="assets/Super_mega_slug6.gif" alt="" />
+  </div>
+
+  <!-- głos tła gry -->
+  <audio #bgAudio autoplay></audio>
+
+ <!-- topbar -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <nav class="menu">
+      <button
+        class="menu__link"
+        routerLink="/home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </button>
+      <button
+        class="menu__link"
+        routerLink="/about/news"
+        routerLinkActive="active">
+        About Game
+      </button>
+      <button
+        class="menu__link"
+        routerLink="/support/faq"
+        routerLinkActive="active">
+        Support
+      </button>
+    </nav>
+    <button
+      class="btn btn--user"
+      (click)="!auth.isLoggedIn && router.navigate(['/login'])">
+      {{ auth.isLoggedIn ? '👤 AdminService' : 'LOGIN' }}
+    </button>
+  </div>
+</header>
+
+
+  <!-- główny grid -->
+  <div class="main-grid">
+
+    <!-- lewa kolumna GIF -->
+    <div class="gif-column">
+      <div class="gif-panel"><img src="assets/Super_mega_slug1.gif" alt="" /></div>
+      <div class="gif-panel"><img src="assets/Super_mega_slug3.gif" alt="" /></div>
+      <div class="gif-panel"><img src="assets/Super_mega_slug5.gif" alt="" /></div>
+    </div>
+
+    <!-- środek -->
+    <main class="wrap">
+
+      <!-- logo – ukryte, gdy trwa wyszukiwanie -->
+      <div class="logo-panel" *ngIf="!searchingGame">
+        <img class="logo" src="assets/supermegaslug.png" alt="Super Mega Slug" />
+      </div>
+
+      <!-- przycisk START / PLAY NOW – ukryty, gdy trwa wyszukiwanie -->
+      <button class="btn btn--play"
+              *ngIf="!searchingGame"
+              (click)="startGame()">
+        {{ auth.isLoggedIn ? 'START' : 'PLAY NOW!' }}
+      </button>
+
+      <!-- overlay wyszukiwania -->
+      <div *ngIf="searchingGame" class="searching-panel">
+        <h2>Searching for game…</h2>
+        <div class="cards">
+          <div *ngFor="let g of shownGames" class="card">
+            <div class="card__img"></div>
+            <h4>{{ g.name }}</h4>
+          </div>
+        </div>
+      </div>
+
+      <!-- sidebar + content (zawsze widoczne) -->
+      <section class="grid">
+        <aside class="sidebar">
+          <h3>Leaderboard</h3>
+          <ul>
+            <li>Upcoming Games</li>
+            <li>Friends</li>
+          </ul>
+          <h3 class="mt">Example Games</h3>
+          <div class="thumbs">
+            <div class="thumb"></div>
+            <div class="thumb"></div>
+            <div class="thumb"></div>
+          </div>
+        </aside>
+        <article class="content">
+          <h2>Welcome to Super Mega Slug!</h2>
+          <p class="intro">
+            Super Mega Slug is a rapid-fire minigame hub that mixes classic
+            online games into fresh challenges, leaderboards and much more!
+          </p>
+          <div class="cards">
+            <div *ngFor="let g of games" class="card">
+              <div class="card__img"></div>
+              <h4>{{ g.name }}</h4>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- prawa kolumna GIF -->
+    <div class="gif-column">
+      <div class="gif-panel"><img src="assets/Super_mega_slug2.gif" alt="" /></div>
+      <div class="gif-panel"><img src="assets/Super_mega_slug4.gif" alt="" /></div>
+      <div class="gif-panel"><img src="assets/Super_mega_slug6.gif" alt="" /></div>
+    </div>
+
+  </div>
+</div>

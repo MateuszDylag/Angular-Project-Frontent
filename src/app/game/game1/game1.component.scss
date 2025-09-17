@@ -1,0 +1,99 @@
+/* ───────────── VARS (możesz wrzucić do global) ─────────── */
+$bg-main: #2c003e;
+$hud-bg: rgba(0, 0, 0, 0.65);
+$gold: #ffdd57;
+$push-color: #ff6161;
+
+/* ───────────── CONTAINER ─────────── */
+.game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: $bg-main;               // ciemne tło pod tileset
+  overflow: hidden;
+
+  canvas {
+    display: block;
+  }
+
+  /* front-layer nad głównym canvasem */
+  .front-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;             // nie blokuje myszki
+  }
+}
+
+/* ───────────── UI OVERLAY ─────────── */
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;               // klikniecia lecą do gry
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+
+  .hud-row {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .hud-score,
+  .hud-push {
+    background: $hud-bg;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    pointer-events: auto;
+  }
+
+  .hud-push {
+    color: $push-color;
+    animation: pulse 0.5s infinite alternate;
+  }
+
+  /* minimap w prawym-dolnym */
+  .minimap {
+    width: 200px;
+    height: 140px;
+    border: 1px solid $gold;
+    background: rgba(0, 0, 0, 0.35);
+    image-rendering: pixelated;
+    align-self: flex-end;
+  }
+
+  /* desktop-keys */
+  .controls-desktop {
+    display: flex;
+    gap: 6px;
+    align-self: center;
+    margin-top: auto;
+
+    .key {
+      pointer-events: auto;
+      background: $hud-bg;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: monospace;
+      user-select: none;
+    }
+  }
+}
+
+/* ───────────── ANIMACJE ─────────── */
+@keyframes pulse {
+  from { transform: scale(1);   }
+  to   { transform: scale(1.15); }
+}
+
+/* ───────────── RESPONSYWNOŚĆ ─────────── */
+/* na małych ekranach schowaj minimapę i desktop-keys */
+@media (max-width: 768px) {
+  .minimap, .controls-desktop { display: none; }
+}

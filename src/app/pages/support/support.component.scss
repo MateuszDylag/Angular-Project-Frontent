@@ -1,0 +1,69 @@
+/* src/app/pages/support/support.component.scss */
+
+.topbar {
+  background: #1c0038;
+  padding: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+
+  .topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1024px;
+    margin: 0 auto;
+    gap: 1rem;
+  }
+
+  .logo {
+    color: #ffdd57;
+    font-size: 1.6rem;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  .support-menu {
+    display: flex;
+    gap: 1rem;
+    flex-grow: 1;
+    justify-content: center;
+
+    .menu__link {
+      background: linear-gradient(180deg, #ffb347, #ffcc70);
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      color: #2e003e;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+
+      &:hover,
+      &.active {
+        transform: translateY(-2px);
+        background: linear-gradient(180deg, #ffe680, #ffb347);
+      }
+    }
+  }
+
+  .btn--start {
+    margin-left: auto;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fcb69f);
+    color: #2e003e;
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+  }
+}
+
+.support-content {
+  padding: 2rem;
+}

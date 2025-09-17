@@ -1,0 +1,32 @@
+<div class="game-container">
+  <!-- GŁÓWNY CANVAS – gra (collision, tile-map, sprite’y) -->
+  <canvas #gameCanvas></canvas>
+
+  <!-- FRONT-CANVAS – np. cząsteczki, parallax, UI-owe efekty -->
+  <canvas #frontCanvas class="front-layer"></canvas>
+
+  <!-- HUD / UI -->
+  <div class="ui-overlay">
+
+    <div class="hud-row">
+      <div class="hud-score">
+        Score: {{ score | number:'1.0-0' }}
+      </div>
+
+      <!-- Wyświetla się tylko, gdy trwa pchanie -->
+      <div class="hud-push" *ngIf="isPushing">
+        PUSH!
+      </div>
+    </div>
+
+    <!-- Minimap (opcjonalna) -->
+    <canvas #miniMapCanvas class="minimap"></canvas>
+
+    <!-- Desktop-owe ikonki sterowania -->
+    <div class="controls-desktop">
+      <div class="key key-left">←</div>
+      <div class="key key-right">→</div>
+      <div class="key key-jump">Space</div>
+    </div>
+  </div>
+</div>

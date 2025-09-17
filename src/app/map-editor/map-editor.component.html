@@ -1,0 +1,66 @@
+<div class="map-editor-container">
+  <!-- PALETA + ROZMIAR PĘDZLA -->
+  <div class="palette">
+    <div
+      *ngFor="let p of palette"
+      class="palette-item"
+      [class.selected]="p.tile === currentTile"
+      (click)="selectTile(p.tile)"
+      [title]="p.label + ' (' + p.char + ')'">
+      <div class="tile-preview" [style.background-color]="p.color"></div>
+      <div class="tile-char">{{ p.char }}</div>
+    </div>
+
+    <label class="brush-size">
+      Brush:
+      <select [(ngModel)]="brushSize">
+        <option [value]="1">1×1</option>
+        <option [value]="3">3×3</option>
+        <option [value]="5">5×5</option>
+        <option [value]="7">7×7</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- KONTROLKI -->
+  <div class="controls">
+    <button (click)="resetGrid()">Reset Grid</button>
+    <button (click)="exportMapToText()">Export to Text</button>
+    <button (click)="importMapFromText()">Import from Text</button>
+  </div>
+
+  <!-- KRATOWNICA EDYTORA -->
+  <div class="map-grid-wrapper"
+       [style.width.px]="cols * cellSize"
+       [style.height.px]="rows * cellSize">
+    <div class="map-grid"
+         [style.gridTemplateColumns]="'repeat(' + cols + ', ' + cellSize + 'px)'"
+         [style.gridTemplateRows]="'repeat(' + rows + ', ' + cellSize + 'px)'">
+      <ng-container *ngFor="let row of tileGrid; let yi = index">
+        <ng-container *ngFor="let tile of row; let xi = index">
+          <div
+            class="cell"
+            (mousedown)="onGridMouseDown(xi, yi)"
+            (mouseenter)="onGridMouseEnter(xi, yi)"
+            [style.width.px]="cellSize"
+            [style.height.px]="cellSize"
+            [style.backgroundColor]="getTileColor(tile)"
+            [title]="getCellTitle(xi, yi)">
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- AREA TEKSTOWE DO IMPORT/EXPORT -->
+  <div class="text-areas">
+    <div class="text-block">
+      <label>Exported Map Text:</label>
+      <textarea readonly rows="10" [value]="exportText"></textarea>
+    </div>
+    <div class="text-block">
+      <label>Paste Map Text to Import:</label>
+      <textarea [(ngModel)]="importText" rows="10"></textarea>
+    </div>
+  </div>
+</div>
